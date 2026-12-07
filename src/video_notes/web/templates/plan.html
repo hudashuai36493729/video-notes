@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>学习助手 · 学习计划</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <style>
+    :root { --brand: #2b5480; --brand-2: #4a7da8; }
+    .plan-brand .brand { color: var(--brand); }
+    .plan-brand .sub { color: var(--muted); }
+    .plan-brand button, .plan-brand .btn { background: var(--brand); }
+    .plan-brand input[type="text"]:focus { border-color: var(--brand); }
+    .plan-brand #bar-fill { background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
+
+    textarea {
+      flex: 1; width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 14px; outline: none; resize: vertical; font-family: inherit;
+    }
+    textarea:focus { border-color: var(--brand); }
+
+    .goal-row { margin-top: 12px; }
+
+    .result-section { display: none; }
+    .result-section.visible { display: block; }
+
+    .note-summary h3 { margin: 0 0 6px; font-size: 20px; }
+    .note-summary .one-liner { color: var(--muted); margin-bottom: 14px; }
+    .note-summary .outline-item { padding: 4px 0; font-size: 14px; }
+    .note-summary .outline-item .heading { font-weight: 600; }
+    .note-summary .outline-item ul { margin: 2px 0 6px 20px; color: var(--muted); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip { padding: 2px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+
+    .plan-meta { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .plan-meta b { color: var(--text); }
+
+    .plan-root { font-size: 20px; font-weight: 700; margin: 0 0 16px; }
+
+    .plan-tree { list-style: none; margin: 0; padding: 0; }
+    .plan-tree ul { list-style: none; margin: 0; padding-left: 20px; border-left: 1px dashed var(--border); }
+    .plan-node { padding: 8px 0 8px 12px; }
+    .plan-node .node-title { font-weight: 600; font-size: 14px; }
+    .plan-node .node-title.core { color: var(--brand); }
+    .plan-node .node-title.extension { color: var(--muted); }
+    .plan-node .node-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .plan-node .node-outcome { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .plan-node .node-tasks { font-size: 12px; color: var(--muted); margin-top: 4px; padding-left: 14px; }
+    .prio { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 11px; margin-left: 6px; vertical-align: middle; }
+    .prio-high { background: rgba(239,68,68,.15); color: var(--danger); }
+    .prio-medium { background: rgba(79,140,255,.15); color: var(--accent); }
+    .prio-low { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+    .qa-box { margin-top: 12px; padding: 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); }
+    .qa-box .q { font-weight: 600; margin-bottom: 8px; }
+  </style>
+</head>
+<body class="plan-brand">
+  <header class="topbar">
+    <div class="brand">📚 学习助手 <span style="font-size:12px;color:var(--muted);font-weight:400;">· Study Assistant</span></div>
+    <div class="sub">B站视频/文章链接 → 结构化笔记 → 学习计划</div>
+    <a class="button ghost" href="/" style="margin-left:auto;">← 返回笔记</a>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form id="plan-form" class="url-form">
+        <label for="url" class="label">粘贴 B站视频 / 文章链接（BV 或 cv，也可以整段分享文案）</label>
+        <div class="row">
+          <input id="url" name="url" type="text" placeholder="https://www.bilibili.com/video/BV... 或 https://www.bilibili.com/read/cv..." autocomplete="off" required />
+          <button id="submit" type="submit">生成学习计划</button>
+        </div>
+        <div class="goal-row">
+          <label for="goal" class="label">学习目标（可选，留空则按「掌握这份资料」规划）</label>
+          <textarea id="goal" rows="2" placeholder="例如：两周内学会并用它完成一个练习项目"></textarea>
+        </div>
+      </form>
+
+      <div id="progress" class="progress hidden">
+        <div class="progress-head">
+          <span id="stage-label">准备中…</span>
+          <span id="pct">0%</span>
+        </div>
+        <div class="bar"><div id="bar-fill"></div></div>
+        <div id="message" class="message"></div>
+        <div id="error" class="error hidden"></div>
+      </div>
+    </section>
+
+    <section class="card result-section" id="note-section">
+      <h2>📝 结构化笔记</h2>
+      <div id="note-summary" class="note-summary"></div>
+    </section>
+
+    <section class="card result-section" id="plan-section">
+      <h2>🎯 学习计划</h2>
+      <div id="plan-body"></div>
+    </section>
+  </main>
+
+  <script src="/static/plan.js"></script>
+</body>
+</html>

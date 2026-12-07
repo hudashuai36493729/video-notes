@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>视频学习笔记 · 自动生成</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📚 视频学习笔记</div>
+    <div class="sub">抖音 / 小红书 / B站 · 链接 → 结构化笔记</div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form id="job-form" class="url-form">
+        <label for="url" class="label">粘贴视频链接（也可以直接粘贴整段分享文案）</label>
+        <div class="row">
+          <input id="url" name="url" type="text" placeholder="https://www.bilibili.com/video/BV... 或 https://v.douyin.com/..." autocomplete="off" required />
+          <button id="submit" type="submit">生成笔记</button>
+        </div>
+        <div class="options">
+          <label><input type="checkbox" id="force" /> 忽略缓存重新生成</label>
+          <label><input type="checkbox" id="no-ocr" /> 跳过画面文字识别（更快）</label>
+        </div>
+      </form>
+
+      <div id="progress" class="progress hidden">
+        <div class="progress-head">
+          <span id="stage-label">准备中…</span>
+          <span id="pct">0%</span>
+        </div>
+        <div class="bar"><div id="bar-fill"></div></div>
+        <div id="message" class="message"></div>
+        <div id="error" class="error hidden"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>最近的笔记</h2>
+      {% if notes %}
+      <ul class="note-list">
+        {% for note in notes %}
+        <li>
+          <a class="note-title" href="/notes/{{ note.id }}">{{ note.title or '(未命名)' }}</a>
+          <div class="note-meta">
+            <span class="tag">{{ note.platform }}</span>
+            <span>{{ ((note.duration or 0) // 60) | int }} 分 {{ ((note.duration or 0) % 60) | int }} 秒</span>
+            <span>¥{{ '%.3f' | format(note.cost or 0) }}</span>
+            <span class="muted">{{ note.created_at }}</span>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted">还没有笔记，粘贴一条链接开始吧。</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>最近任务</h2>
+      {% if jobs %}
+      <table class="jobs">
+        <thead><tr><th>时间</th><th>状态</th><th>链接</th><th>说明</th></tr></thead>
+        <tbody>
+          {% for job in jobs %}
+          <tr>
+            <td class="muted">{{ job.created_at }}</td>
+            <td><span class="status status-{{ job.status }}">{{ job.status }}</span></td>
+            <td class="url-cell">{{ job.url }}</td>
+            <td>{{ job.error_code or job.stage }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="muted">暂无任务记录。</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

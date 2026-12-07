@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base href="/media/{{ note_id }}/" />
+  <title>{{ note.title }} · 视频学习笔记</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="note-page">
+  <header class="topbar">
+    <a class="brand" href="/">📚 视频学习笔记</a>
+    <div class="sub">{{ note.platform }} · {{ note.created_at }}</div>
+  </header>
+  <main class="container">
+    <div class="toolbar">
+      <a class="button ghost" href="/">← 返回</a>
+      <a class="button ghost" href="/notes/{{ note_id }}/export/docx">下载 Word</a>
+      <a class="button ghost" href="/notes/{{ note_id }}/export/pdf">下载 PDF</a>
+      <span class="muted">文件：{{ note.md_path }}</span>
+    </div>
+    <article class="markdown-body">
+      {{ body | safe }}
+    </article>
+  </main>
+</body>
+</html>

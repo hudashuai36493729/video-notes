@@ -1,0 +1,22 @@
+# 可选配置文件（优先级：环境变量 > config.yaml > 内置默认值）
+# 不填也能跑，默认值见 src/video_notes/config.py
+
+# 处理上限
+max_duration: 10800        # 秒，单条视频最长 3 小时
+max_bytes: 1073741824      # 1GB
+max_frames: 40
+frame_interval_sec: 8
+scene_threshold: 0.3
+cache_limit_gb: 5.0
+enable_ocr: true
+
+# 分块与模型
+chunk_chars: 6000
+chunk_overlap: 500
+deepseek_model: deepseek-chat
+asr_model: FunAudioLLM/SenseVoiceSmall
+asr_concurrency: 3
+
+# 服务
+host: 127.0.0.1
+port: 8765
