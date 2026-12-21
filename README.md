@@ -25,7 +25,8 @@
 ## 2. 安装
 
 ```powershell
-cd D:\视频学习工具
+git clone https://github.com/hudashuai36493729/video-notes.git
+cd video-notes
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -U pip
