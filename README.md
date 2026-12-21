@@ -18,7 +18,7 @@
 |---|---|
 | 系统 | Windows 10/11（脚本按 PowerShell 编写；核心逻辑跨平台） |
 | Python | **3.12**（不要用 3.13+：`av` / `onnxruntime` 尚无对应轮子） |
-| ffmpeg | 已随仓库放在 `tools\ffmpeg\`（GitHub BtbN 构建），无需装到 PATH |
+| ffmpeg | **未随仓库分发**（体积大，已加入 `.gitignore`）；按下方第 2 节的命令首次下载到 `tools\ffmpeg\` 即可，无需装到 PATH |
 | 浏览器 | Microsoft Edge（Playwright 兜底与扫码登录复用系统 Edge） |
 | 网络 | 能访问 B站 / 抖音 / 小红书 / `api.deepseek.com` / `api.siliconflow.cn` |
 
@@ -33,7 +33,7 @@ python -m pip install -U pip
 pip install -e ".[dev]"
 ```
 
-ffmpeg 若丢失，可重新下载：
+首次使用前先下载 ffmpeg（之后的运行不需要重复下载；若丢失也可用同一命令重新下载）：
 
 ```powershell
 curl.exe -L -o tools\ffmpeg.zip "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip"
