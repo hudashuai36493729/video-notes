@@ -10,6 +10,8 @@
 
 > 仅用于个人学习整理，请勿二次传播；内容版权归原作者所有。
 
+📦 **下载**：[GitHub Release 下载](https://github.com/hudashuai36493729/video-notes/releases/latest)
+
 ---
 
 ## 1. 环境要求
